@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wordle Game</title>
+    <style>
+      div.wordleGameHolder {
+        width: 200px;
+        height: 200px;
+        position: relative;
+      }
+
+      div.cell {
+        border: 1px black solid;
+        width: 10px;
+        height: 10px;
+      }
+
+      div.cellTopRow {
+        top: 0;
+      }
+
+      div.cellSecondRow {
+        top: 30px;
+      }
+
+      div.cellThirdRow {
+        top: 60px;
+      }
+
+      div.cellFourthRow {
+        top: 90px;
+      }
+
+      div.cellFifthRow {
+        top: 120px;
+      }
+
+      div.cellSixthRow {
+        top: 150px;
+      }
+
+      div.cellFirstColumn {
+        left: 0;
+      }
+
+      div.cellSecondColumn {
+        left: 30px;
+      }
+
+      div.cellThirdColumn {
+        left: 60px;
+      }
+
+      div.cellFourthColumn {
+        left: 90px;
+      }
+
+      div.cellFifthColumn {
+        left: 120px;
+      }
+
+      div.cellABS {
+        position: absolute;
+        border: 1px black solid;
+        width: 20px;
+        height: 20px;
+      }
+
+      .in-box-type {
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .yellow {
+        background-color: lightyellow;
+      }
+
+      .green {
+        background-color: lightgreen;
+      }
+
+      .gray {
+        background-color: lightgray;
+      }
+
+      #lettersContainer {
+        display: flex;
+        flex-wrap: wrap;
+        width: 260px;
+        margin-top: 10px;
+      }
+
+      .letter-box {
+        width: 20px;
+        height: 20px;
+        border: 1px solid black;
+        margin: 2px;
+        text-align: center;
+        line-height: 20px;
+        font-size: 12px;
+      }
+
+      @media (max-width: 700px) {
+        div.wordleGameHolder {
+          width: 250px;
+          height: 250px;
+        }
+
+        div.cellABS {
+          width: 16px;
+          height: 16px;
+        }
+
+        .in-box-type {
+          font-size: 12px;
+        }
+
+        div.cellSecondRow {
+          top: 25px;
+        }
+
+        div.cellThirdRow {
+          top: 50px;
+        }
+
+        div.cellFourthRow {
+          top: 75px;
+        }
+
+        div.cellFifthRow {
+          top: 100px;
+        }
+
+        div.cellSixthRow {
+          top: 125px;
+        }
+
+        div.cellSecondColumn {
+          left: 25px;
+        }
+
+        div.cellThirdColumn {
+          left: 50px;
+        }
+
+        div.cellFourthColumn {
+          left: 75px;
+        }
+
+        div.cellFifthColumn {
+          left: 100px;
+        }
+
+        #lettersContainer {
+          width: 220px;
+        }
+
+        .letter-box {
+          width: 18px;
+          height: 18px;
+          line-height: 18px;
+          font-size: 11px;
+        }
+      }
+
+      #starter {
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Wordle</h1>
+    <button id="starter">Press button to start game</button>
+    <br />
+    <div class="wordleGameHolder">
+      <div class="cellABS cellTopRow cellFirstColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellTopRow cellSecondColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellTopRow cellThirdColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellTopRow cellFourthColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellTopRow cellFifthColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+
+      <div class="cellABS cellSecondRow cellFirstColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellSecondRow cellSecondColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellSecondRow cellThirdColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellSecondRow cellFourthColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellSecondRow cellFifthColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+
+      <div class="cellABS cellThirdRow cellFirstColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellThirdRow cellSecondColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellThirdRow cellThirdColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellThirdRow cellFourthColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellThirdRow cellFifthColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+
+      <div class="cellABS cellFourthRow cellFirstColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellFourthRow cellSecondColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellFourthRow cellThirdColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellFourthRow cellFourthColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellFourthRow cellFifthColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+
+      <div class="cellABS cellFifthRow cellFirstColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellFifthRow cellSecondColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellFifthRow cellThirdColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellFifthRow cellFourthColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellFifthRow cellFifthColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+
+      <div class="cellABS cellSixthRow cellFirstColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellSixthRow cellSecondColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellSixthRow cellThirdColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellSixthRow cellFourthColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+      <div class="cellABS cellSixthRow cellFifthColumn">
+        <input type="text" class="in-box-type" maxlength="1" />
+      </div>
+    </div>
+    <button id="enter">Enter guess</button>
+    <div id="usedLetters">
+      <h3>Used Letters</h3>
+      <div id="lettersContainer"></div>
+    </div>
+
+    <script>
+
+      // Maps attempt number to corresponding row class
+      const classMapper = {
+        1: "cellTopRow",
+        2: "cellSecondRow",
+        3: "cellThirdRow",
+        4: "cellFourthRow",
+        5: "cellFifthRow",
+        6: "cellSixthRow",
+      };
+
+      // Buttons
+      const fetchButton = document.getElementById("starter");
+      const enterButton = document.getElementById("enter");
+
+      // Stores game state sent to the backend
+      const dataGoingToAPI = { secretWord: "", guesses: [], attempt: 1 };
+
+      // Stores the secret word returned from the server
+      function secretStartingWord(word) {
+        dataGoingToAPI.secretWord = word;
+      }
+
+      // Starts a new game: resets board and fetches a new word
+      function callAPI() {
+        resetGameBoard();
+
+        fetch("/getStartingWord")
+          .then((res) => res.text())
+          .then((response) => {
+            console.log("Response: " + response);
+            respObj = JSON.parse(response);
+            if (respObj.status == "Success") {
+              secretStartingWord(respObj.yourword);
+              console.log("DEBUG secret word:", respObj.yourword);
+            }
+          })
+          .catch((error) => console.log(error));
+      }
+
+      fetchButton.addEventListener("click", callAPI);
+      enterButton.addEventListener("click", sendDataToApi);
+
+      // Sends the current guess to the backend API
+      async function sendApiRequest() {
+
+        try {
+          const response = await fetch("/makeAGuess", {
+            method: "POST", 
+            headers: {
+              "Content-Type": "application/json", 
+            },
+            body: JSON.stringify(dataGoingToAPI), 
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+
+          const result = await response.json(); 
+          console.log("Success:", result);
+          alert("Data successfully sent and received!");
+          respondToGuess(
+            result.yourResults.results,
+            result.yourResults.guesses);
+          updateLetterBoard(
+              result.yourResults.guesses,
+              result.yourResults.results,
+            );
+            
+        } catch (error) {
+          console.error("Error:", error); 
+          alert("Failed to send data.");
+        }
+      }
+
+      // Collects user input from the current row and sends it
+      function sendDataToApi() {
+        const testElements = document.getElementsByClassName(
+          classMapper[dataGoingToAPI.attempt],
+        );
+        dataGoingToAPI.guesses = [];
+        for (var i = 0; i < testElements.length; i++) {
+          const inbox = testElements[i].querySelector(".in-box-type");
+          dataGoingToAPI.guesses.push(inbox.value);
+        }
+        sendApiRequest(dataGoingToAPI);
+      }
+
+      // Updates the current row with colors and letters based on results
+      function respondToGuess(results, guesses) {
+        const classname = classMapper[dataGoingToAPI.attempt];
+        const testElements = Array.from(
+          document.getElementsByClassName(classname),
+        );
+        document
+          .querySelectorAll("." + classname + ">input")
+          .forEach((el) => el.remove());
+        for (var i = 0; i < guesses.length; i++) {
+          if (results[i] === 1) {
+            testElements[i].classList.add("yellow");
+            testElements[i].classList.remove("green");
+            testElements[i].classList.remove("gray");
+          } else if (results[i] === 2) {
+            testElements[i].classList.add("green");
+            testElements[i].classList.remove("yellow");
+            testElements[i].classList.remove("gray");
+          } else {
+            testElements[i].classList.add("gray");
+            testElements[i].classList.remove("green");
+            testElements[i].classList.remove("yellow");
+          }
+          testElements[i].appendChild(document.createTextNode(guesses[i]));
+        }
+        dataGoingToAPI.guesses = [];
+        dataGoingToAPI.attempt += 1;
+      }
+      
+      // Tracks best result for each letter (0=gray, 1=yellow, 2=green)
+      const letterStatus = {};
+
+      // Creates the A–Z letter board UI
+      function createLetterBoard() {
+        const container = document.getElementById("lettersContainer");
+        const alphabet = "abcdefghijklmnopqrstuvwxyz";
+
+        for (let letter of alphabet) {
+          const div = document.createElement("div");
+          div.classList.add("letter-box");
+          div.setAttribute("id", "letter-" + letter);
+          div.textContent = letter;
+          container.appendChild(div);
+
+          letterStatus[letter] = 0;
+        }
+      }
+
+      createLetterBoard();
+
+      function updateLetterBoard(guesses, results) {
+        for (let i = 0; i < guesses.length; i++) {
+          const letter = guesses[i].toLowerCase();
+          const result = results[i];
+
+          if (result > letterStatus[letter]) {
+            letterStatus[letter] = result;
+
+            const el = document.getElementById("letter-" + letter);
+
+            el.classList.remove("gray", "yellow", "green");
+
+            if (result === 2) {
+              el.classList.add("green");
+            } else if (result === 1) {
+              el.classList.add("yellow");
+            } else {
+              el.classList.add("gray");
+            }
+          }
+        }
+      }
+
+      // Resets the entire game state and UI for a new game
+      function resetGameBoard() {
+        dataGoingToAPI.secretWord = "";
+        dataGoingToAPI.guesses = [];
+        dataGoingToAPI.attempt = 1;
+
+        const allCells = document.querySelectorAll(".cellABS");
+        allCells.forEach((cell) => {
+          cell.classList.remove("green", "yellow", "gray");
+          cell.textContent = "";
+
+          const input = document.createElement("input");
+          input.type = "text";
+          input.classList.add("in-box-type");
+          input.maxLength = 1;
+          cell.appendChild(input);
+        });
+
+        for (let letter in letterStatus) {
+          letterStatus[letter] = 0;
+        }
+
+        document.querySelectorAll(".letter-box").forEach((box) => {
+          box.classList.remove("green", "yellow", "gray");
+        });
+      }
+    </script>
+  </body>
+</html>
